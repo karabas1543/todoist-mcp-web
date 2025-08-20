@@ -1,0 +1,10 @@
+{
+  "api_keys": {
+    "YOUR_API_KEY_HERE": {
+      "name": "MCP Client",
+      "created": "2025-08-19", 
+      "permissions": ["todoist"],
+      "active": true
+    }
+  }
+}

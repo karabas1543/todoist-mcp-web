@@ -1,0 +1,69 @@
+# MCP Server Proxy Configuration
+# Listens on port 8902 (nginx forwards here)
+
+:8902 {
+	# Valid API key matcher
+	@valid_api_key {
+		path_regexp todoist ^/({$MCP_API_KEY})/todoist/?(.*)$
+	}
+	
+	# Route valid requests  
+	handle @valid_api_key {
+		uri strip_prefix /{re.todoist.1}/todoist
+		reverse_proxy http://todoist-mcp:8901 {
+			header_up X-API-Key {re.todoist.1}
+		}
+	}
+	
+	# Reject invalid API keys
+	handle {
+		respond "Invalid API key or unauthorized access" 403
+	}
+	
+	# Security headers
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	
+	# Logging
+	log {
+		output file /var/log/caddy/access.log
+		format json
+	}
+}
+
+# HTTPS configuration for production
+# Uncomment when ready to enable Let's Encrypt
+# mcp.expertstudio.net {
+#	@valid_api_key {
+#		path_regexp api_key ^/([^/]+)/(.+)$
+#		exec echo {re.api_key.1} | /scripts/validate-api-key.sh
+#	}
+#	
+#	handle @valid_api_key {
+#		path_regexp todoist ^/([^/]+)/todoist/?(.*)$
+#		reverse_proxy http://todoist-mcp:8901 {
+#			header_up X-API-Key {re.todoist.1}
+#			header_up X-Original-Path /{re.todoist.2}
+#		}
+#	}
+#	
+#	handle {
+#		respond "Invalid API key or unauthorized access" 403
+#	}
+#	
+#	header {
+#		X-Content-Type-Options nosniff
+#		X-Frame-Options DENY
+#		X-XSS-Protection "1; mode=block"
+#		Referrer-Policy strict-origin-when-cross-origin
+#	}
+#	
+#	log {
+#		output file /opt/mcp-servers/logs/caddy-access.log
+#		format json
+#	}
+# }

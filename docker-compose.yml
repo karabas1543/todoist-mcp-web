@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  caddy:
+    image: caddy:latest
+    container_name: mcp-caddy
+    ports:
+      - "8902:8902"
+    environment:
+      - MCP_API_KEY=${MCP_API_KEY}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - ./logs:/var/log/caddy
+      - ./scripts:/scripts:ro
+      - ./todoist/config:/config:ro
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    depends_on:
+      - todoist-mcp
+
+  todoist-mcp:
+    build:
+      context: ./todoist
+      dockerfile: Dockerfile
+    container_name: mcp-todoist
+    environment:
+      - TODOIST_API_KEY=${TODOIST_API_KEY}
+    volumes:
+      - ./todoist/config:/config:ro
+      - ./logs:/logs
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    expose:
+      - "8901"
+
+networks:
+  mcp-network:
+    driver: bridge
