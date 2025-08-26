@@ -79,8 +79,8 @@ The server includes comprehensive Todoist integration tools:
 
 1. **Clone the repository**:
 ```bash
-git clone https://github.com/karabas1543/mcp-server.git
-cd mcp-server
+git clone https://github.com/karabas1543/todoist-mcp-web.git
+cd todoist-mcp-web
 ```
 
 2. **Set up environment**:
@@ -189,8 +189,8 @@ This fills a gap in the MCP ecosystem - web-accessible servers for Claude Web us
 
 ```bash
 # Clone and setup
-git clone https://github.com/karabas1543/mcp-server.git
-cd mcp-server
+git clone https://github.com/karabas1543/todoist-mcp-web.git
+cd todoist-mcp-web
 cp .env.example .env
 
 # Development with hot reload
@@ -225,8 +225,8 @@ npm test
 
 - [MCP Protocol Documentation](https://modelcontextprotocol.io/)
 - [Todoist API Documentation](https://developer.todoist.com/)
-- [Source Code](https://github.com/karabas1543/mcp-server)
-- [Report Issues](https://github.com/karabas1543/mcp-server/issues)
+- [Source Code](https://github.com/karabas1543/todoist-mcp-web)
+- [Report Issues](https://github.com/karabas1543/todoist-mcp-web/issues)
 
 ## 📄 License
 
